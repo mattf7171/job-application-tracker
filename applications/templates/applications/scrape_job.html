@@ -1,0 +1,32 @@
+{% extends 'applications/base.html' %}
+
+{% block content %}
+
+<h2>Scrape Job Posting</h2>
+
+<p>Paste a job posting URL below. The app will try to pull basic page information from it.</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="job_url">Job Posting URL:</label>
+    <input type="url" name="job_url" id="job_url" required>
+
+    <button class="button" type="submit">Scrape</button>
+</form>
+
+{% if error %}
+    <div class="card">
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+{% if scraped_data %}
+    <div class="card">
+        <h3>Scraped Result</h3>
+        <p><strong>Page Title:</strong> {{ scraped_data.page_title }}</p>
+        <p><strong>URL:</strong> {{ scraped_data.url }}</p>
+    </div>
+{% endif %}
+
+{% endblock %}

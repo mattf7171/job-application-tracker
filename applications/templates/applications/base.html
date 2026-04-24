@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --danger: #dc2626;
+            --danger-dark: #b91c1c;
+            --border: #e5e7eb;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .site-header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .brand p {
+            margin: 6px 0 0 0;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 24px 40px 24px;
+        }
+
+        .page-title {
+            margin: 0 0 22px 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .stat-box p {
+            margin: 10px 0 0 0;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .button,
+        button.button {
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .button:hover,
+        button.button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .button.danger {
+            background: var(--danger);
+        }
+
+        .button.danger:hover {
+            background: var(--danger-dark);
+        }
+
+        .button.secondary {
+            background: #475569;
+        }
+
+        .button.secondary:hover {
+            background: #334155;
+        }
+
+        .action-bar {
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            margin: 8px 0;
+            color: #374151;
+        }
+
+        .card a {
+            color: var(--primary);
+        }
+
+        .card-actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        form {
+            background: var(--card);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        form p {
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            color: var(--muted);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .brand h1 {
+                font-size: 1.6rem;
+            }
+
+            .page-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="nav-wrapper">
+            <div class="brand">
+                <div>
+                    <h1>Job Application & Resume Tracker</h1>
+                    <p>Track applications, resumes, and your job search progress in one place.</p>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'add_application' %}">Add Application</a>
+                <a href="{% url 'resume_list' %}">Resume Versions</a>
+                <a href="{% url 'scrape_job' %}">Scrape Job Posting</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

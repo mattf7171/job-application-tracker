@@ -1,0 +1,26 @@
+{% extends 'applications/base.html' %}
+
+{% block content %}
+
+<h2>Resume Versions</h2>
+
+<a class="button" href="{% url 'add_resume' %}">Add Resume Version</a>
+
+<br><br>
+
+{% for resume in resumes %}
+    <div class="card">
+        <h3>{{ resume.name }}</h3>
+        <p>{{ resume.description }}</p>
+
+        {% if resume.file %}
+            <p><a href="{{ resume.file.url }}" target="_blank">View Resume File</a></p>
+        {% endif %}
+
+        <p><strong>Created:</strong> {{ resume.created_at }}</p>
+    </div>
+{% empty %}
+    <p>No resume versions have been added yet.</p>
+{% endfor %}
+
+{% endblock %}

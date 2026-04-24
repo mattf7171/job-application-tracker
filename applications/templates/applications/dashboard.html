@@ -1,0 +1,65 @@
+{% extends 'applications/base.html' %}
+
+{% block content %}
+
+<h2 class="page-title">Dashboard</h2>
+
+<div class="stats">
+    <div class="stat-box">
+        <h3>{{ total_count }}</h3>
+        <p>Total Applications</p>
+    </div>
+    <div class="stat-box">
+        <h3>{{ applied_count }}</h3>
+        <p>Applied</p>
+    </div>
+    <div class="stat-box">
+        <h3>{{ interview_count }}</h3>
+        <p>Interviews</p>
+    </div>
+    <div class="stat-box">
+        <h3>{{ offer_count }}</h3>
+        <p>Offers</p>
+    </div>
+    <div class="stat-box">
+        <h3>{{ rejected_count }}</h3>
+        <p>Rejected</p>
+    </div>
+</div>
+
+<div class="action-bar">
+    <a class="button" href="{% url 'add_application' %}">+ Add New Application</a>
+</div>
+
+{% for app in applications %}
+    <div class="card">
+        <h3>{{ app.job_title }} at {{ app.company_name }}</h3>
+        <p><strong>Status:</strong> {{ app.status }}</p>
+        <p><strong>Location:</strong> {{ app.location }}</p>
+        <p><strong>Date Applied:</strong> {{ app.date_applied }}</p>
+
+        {% if app.resume_used %}
+            <p><strong>Resume Used:</strong> {{ app.resume_used.name }}</p>
+        {% endif %}
+
+        {% if app.job_link %}
+            <p><strong>Job Link:</strong> <a href="{{ app.job_link }}" target="_blank">View Posting</a></p>
+        {% endif %}
+
+        {% if app.notes %}
+            <p><strong>Notes:</strong> {{ app.notes }}</p>
+        {% endif %}
+
+        <div class="card-actions">
+            <a class="button secondary" href="{% url 'edit_application' app.pk %}">Edit</a>
+            <a class="button danger" href="{% url 'delete_application' app.pk %}">Delete</a>
+        </div>
+    </div>
+{% empty %}
+    <div class="empty-state">
+        <p>No job applications have been added yet.</p>
+        <p>Click <strong>Add New Application</strong> to start tracking your job search.</p>
+    </div>
+{% endfor %}
+
+{% endblock %}
